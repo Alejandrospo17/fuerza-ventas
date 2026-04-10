@@ -9,6 +9,7 @@ use App\Models\Vendor;
 use App\Services\VendorImportService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class VendorController extends Controller
 {
@@ -77,7 +78,11 @@ class VendorController extends Controller
     public function import(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'lot_id' => ['required', 'integer'],
+            'lot_id' => [
+                'required',
+                'integer',
+                Rule::exists('lots', 'id')->where(fn($query) => $query->where('is_active', true)),
+            ],
         ]);
 
         $result = $this->vendorImportService->importFromApi($validated['lot_id']);

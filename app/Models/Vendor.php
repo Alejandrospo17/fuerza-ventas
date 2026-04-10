@@ -19,6 +19,8 @@ class Vendor extends Model
     ];
 
     protected $casts = [
+        'external_id' => 'integer',
+        'lot_id' => 'integer',
         'imported_at' => 'datetime',
     ];
 
