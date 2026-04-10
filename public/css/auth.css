@@ -38,6 +38,7 @@ body {
     justify-content: center;
     padding: 28px;
     position: relative;
+    background-color: transparent;
 }
 
 .auth-container {
@@ -237,6 +238,20 @@ body {
     z-index: 100;
 }
 
+.overlay-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(135deg,
+            rgba(15, 23, 42, 0.80) 0%,
+            rgba(29, 78, 216, 0.48) 55%,
+            rgba(6, 182, 212, 0.28) 100%),
+        url('/images/hacker.png') center center / cover no-repeat;
+    z-index: 1;
+    pointer-events: none;
+}
+
 .auth-container.right-panel-active .overlay-container {
     transform: translateX(-100%);
 }
@@ -246,14 +261,11 @@ body {
     left: -100%;
     width: 200%;
     height: 100%;
-    background:
-        radial-gradient(circle at top left, rgba(255, 255, 255, 0.10), transparent 25%),
-        linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #06b6d4 100%);
-    background-repeat: no-repeat;
-    background-size: cover;
+    background: transparent;
     color: var(--white);
     transform: translateX(0);
     transition: transform 0.7s ease-in-out;
+    z-index: 2;
 }
 
 .auth-container.right-panel-active .overlay {
@@ -272,6 +284,7 @@ body {
     align-items: flex-start;
     text-align: left;
     transition: transform 0.7s ease-in-out;
+    z-index: 3;
 }
 
 .overlay-left {

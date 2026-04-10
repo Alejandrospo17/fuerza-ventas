@@ -7,12 +7,12 @@
             </div>
 
             <div class="lot-section__actions">
-                <button type="button" class="btn btn-secondary" @click="loadLots" :disabled="loading">
-                    {{ loading ? 'Cargando...' : 'Recargar' }}
-                </button>
-
                 <button type="button" class="btn btn-primary" @click="openCreateModal">
                     Nuevo lote
+                </button>
+
+                <button type="button" class="btn btn-secondary" @click="loadLots" :disabled="loading">
+                    {{ loading ? 'Cargando...' : 'Recargar' }}
                 </button>
             </div>
         </div>
@@ -24,7 +24,7 @@
                     <p>Filtra lotes por texto o por estatus.</p>
                 </div>
 
-                <button v-if="hasActiveFilters" type="button" class="btn btn-light" @click="clearFilters">
+                <button v-if="hasActiveFilters" type="button" class="btn btn-light btn-fixed" @click="clearFilters">
                     Limpiar filtros
                 </button>
             </div>
@@ -491,6 +491,45 @@ onMounted(() => {
     border: 1px dashed #cbd5e1;
     text-align: center;
     color: #64748b;
+}
+
+.lot-section__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.btn-fixed {
+    min-width: 150px;
+    justify-content: center;
+}
+
+.btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+
+    .lot-section__actions,
+    .filters-box__header {
+        width: 100%;
+    }
+
+    .lot-section__actions .btn,
+    .filters-box__header .btn {
+        flex: 1 1 100%;
+    }
 }
 
 @media (max-width: 900px) {

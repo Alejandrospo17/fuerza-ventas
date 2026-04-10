@@ -7,12 +7,12 @@
             </div>
 
             <div class="vendor-section__actions">
-                <button type="button" class="btn btn-secondary" @click="loadData" :disabled="loading">
-                    {{ loading ? 'Cargando...' : 'Recargar' }}
-                </button>
-
                 <button type="button" class="btn btn-primary" @click="openCreateModal">
                     Nuevo vendedor
+                </button>
+
+                <button type="button" class="btn btn-secondary" @click="loadData" :disabled="loading">
+                    {{ loading ? 'Cargando...' : 'Recargar' }}
                 </button>
             </div>
         </div>
@@ -25,14 +25,14 @@
                 </div>
 
                 <div class="import-box__actions">
-                    <select v-model="selectedImportLotId" class="form-select">
+                    <select v-model="selectedImportLotId" class="form-select form-select--grow">
                         <option value="">Selecciona un lote</option>
                         <option v-for="lot in lots" :key="lot.id" :value="lot.id">
                             {{ lot.name }}
                         </option>
                     </select>
 
-                    <button type="button" class="btn btn-import" @click="importVendors"
+                    <button type="button" class="btn btn-import btn-fixed" @click="importVendors"
                         :disabled="importing || !selectedImportLotId">
                         {{ importing ? 'Importando...' : 'Importar' }}
                     </button>
@@ -47,7 +47,7 @@
                     <p>Filtra vendedores por texto o por lote.</p>
                 </div>
 
-                <button v-if="hasActiveFilters" type="button" class="btn btn-light" @click="clearFilters">
+                <button v-if="hasActiveFilters" type="button" class="btn btn-light btn-fixed" @click="clearFilters">
                     Limpiar filtros
                 </button>
             </div>
@@ -516,7 +516,7 @@ onMounted(() => {
 .import-box__actions {
     display: flex;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .filters-grid {
@@ -622,6 +622,64 @@ onMounted(() => {
     border: 1px dashed #cbd5e1;
     text-align: center;
     color: #64748b;
+}
+
+.vendor-section__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.import-box__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.form-select--grow {
+    flex: 1 1 260px;
+    min-width: 220px;
+}
+
+.btn-fixed {
+    min-width: 150px;
+    justify-content: center;
+}
+
+.btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+
+    .vendor-section__actions,
+    .import-box__actions,
+    .filters-box__header {
+        width: 100%;
+    }
+
+    .vendor-section__actions .btn,
+    .import-box__actions .btn,
+    .filters-box__header .btn {
+        flex: 1 1 100%;
+    }
+
+    .form-select--grow {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
 }
 
 @media (max-width: 900px) {

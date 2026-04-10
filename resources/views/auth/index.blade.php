@@ -11,6 +11,7 @@
 
     <div class="auth-page">
         <div class="auth-container {{ $activeMode === 'register' ? 'right-panel-active' : '' }}" id="authContainer">
+
             {{-- formulario login --}}
             <div class="form-container sign-in-container">
                 <form action="{{ route('login.attempt') }}" method="POST" class="auth-form">

@@ -580,7 +580,7 @@
                     </form>
                 </section>
 
-                <section class="sidebar-hero">
+                {{-- <section class="sidebar-hero">
                     <h2>Administra lotes y vendedores en una sola vista</h2>
                     <p>
                         Ahora el panel se organiza por pestañas para separar claramente
@@ -596,7 +596,7 @@
                             Ver actividad
                         </button>
                     </div>
-                </section>
+                </section> --}}
 
                 <section class="stats-grid">
                     <article class="stat-card">
