@@ -72,8 +72,8 @@
                         <div>
                             <span class="info-card__label">Información del registro</span>
                             <p class="info-card__text">
-                                Los campos username, correo, teléfono y sitio web son opcionales.
-                                El lote sí es obligatorio para guardar el vendedor.
+                                <!-- Los campos username, correo, teléfono y sitio web son opcionales.
+                                El lote sí es obligatorio para guardar el vendedor. -->
                             </p>
                         </div>
                     </div>

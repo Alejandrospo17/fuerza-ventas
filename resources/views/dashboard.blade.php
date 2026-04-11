@@ -637,8 +637,7 @@
                         <div>
                             <h3>Operación del sistema</h3>
                             <p>
-                                Cambia entre la vista del módulo principal y la actividad reciente
-                                sin alargar innecesariamente el dashboard.
+                                Visualización sencilla del sistema
                             </p>
                         </div>
 

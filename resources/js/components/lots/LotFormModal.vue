@@ -47,7 +47,7 @@
                         <div>
                             <span class="status-card__label">Estado del lote</span>
                             <p class="status-card__text">
-                                Define si el lote estará disponible para su uso y asignación.
+                                <!-- Define si el lote estará disponible para su uso y asignación. -->
                             </p>
                         </div>
 
