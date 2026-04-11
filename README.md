@@ -171,6 +171,7 @@ npm run dev
 - La importación de vendedores se maneja en un servicio llamado `VendorImportService`
 - La relación entre lotes y vendedores se controla también desde la base de datos
 - El frontend está montado con Vue dentro del dashboard Blade
+- Se implementó caché en la importación de vendedores para evitar llamadas repetidas a la API externa durante 30 minutos.
 
 ## Autor
 
